@@ -130,7 +130,9 @@ Escalations protect high-priority accounts and ensure breached or stalling ticke
    - Overview of B2B client organizations, contract tiers, assigned delivery/support owners, onboarding completion, open ticket counts, and account health status.
 6. **SLA Policies & Business Rules Reference**
    - Dedicated interactive view documenting the exact SLA matrix, priority definitions, escalation tiers, and onboarding gate rules for internal alignment and client transparency.
-7. **Day 2 Supabase Readiness & Security Panel**
+7. **System Architecture Blueprint (`/architecture` & `ARCHITECTURE.md`)**
+   - Visualizes the 5-layer architecture (Hosting, Frontend, Planned API, Planned Auth, Planned Database), planned `/api/*` endpoints, 3 security boundaries, SLA escalation workflow, and freemium stack. See [ARCHITECTURE.md](./ARCHITECTURE.md).
+8. **Day 2 Supabase Readiness & Security Panel**
    - Live configuration status check (`isSupabaseConfigured()`), environment variable checklist (`.env.example`), role permissions matrix, and Day 2 integration roadmap.
 
 ---

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppShell } from './components/layout/AppShell';
 import { DashboardPage } from './features/dashboard/DashboardPage';
@@ -6,6 +6,7 @@ import { OnboardingPage } from './features/onboarding/OnboardingPage';
 import { TicketsPage } from './features/tickets/TicketsPage';
 import { ClientsPage } from './features/clients/ClientsPage';
 import { SlaPoliciesPage } from './features/sla/SlaPoliciesPage';
+import { ArchitecturePage } from './features/architecture/ArchitecturePage';
 import { SettingsPage } from './features/settings/SettingsPage';
 import {
   INITIAL_ACTIVITY,
@@ -23,12 +24,39 @@ const TAB_TITLES = {
   tickets: 'SLA Ticket Triage Queue',
   clients: 'Client Accounts Directory',
   sla: 'SLA Policies & Business Rules',
+  architecture: 'System Architecture & Day 2 Blueprint',
   settings: 'Workspace & Day 2 Readiness',
 };
 
+const ROUTE_TO_TAB = {
+  '/': 'dashboard',
+  '/onboarding': 'onboarding',
+  '/tickets': 'tickets',
+  '/clients': 'clients',
+  '/sla': 'sla',
+  '/architecture': 'architecture',
+  '/settings': 'settings',
+};
+
+const TAB_TO_ROUTE = {
+  dashboard: '/',
+  onboarding: '/onboarding',
+  tickets: '/tickets',
+  clients: '/clients',
+  sla: '/sla',
+  architecture: '/architecture',
+  settings: '/settings',
+};
+
+function getInitialTabFromUrl() {
+  if (typeof window === 'undefined') return 'dashboard';
+  const normalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  return ROUTE_TO_TAB[normalized] || 'dashboard';
+}
+
 function ClientFlowWorkspace() {
   const { user, role } = useAuth();
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState(getInitialTabFromUrl);
   const [searchQuery, setSearchQuery] = useState('');
   const [milestones, setMilestones] = useState(INITIAL_MILESTONES);
   const [tickets, setTickets] = useState(INITIAL_TICKETS);
@@ -40,6 +68,25 @@ function ClientFlowWorkspace() {
     role === ROLES.CLIENT && (activeTab === 'clients' || activeTab === 'settings')
       ? 'dashboard'
       : activeTab;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const handlePopState = () => {
+      setActiveTab(getInitialTabFromUrl());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  function navigateToTab(nextTab) {
+    setActiveTab(nextTab);
+    if (typeof window !== 'undefined') {
+      const nextPath = TAB_TO_ROUTE[nextTab] || '/';
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
+    }
+  }
 
   const visibleClients = useMemo(
     () => getVisibleClients(INITIAL_CLIENTS, user),
@@ -126,7 +173,7 @@ function ClientFlowWorkspace() {
   return (
     <AppShell
       activeTab={resolvedTab}
-      onSelectTab={setActiveTab}
+      onSelectTab={navigateToTab}
       pageTitle={TAB_TITLES[resolvedTab]}
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
@@ -139,7 +186,7 @@ function ClientFlowWorkspace() {
           milestones={milestones}
           tickets={visibleTickets}
           activity={activity}
-          onNavigate={setActiveTab}
+          onNavigate={navigateToTab}
           onSelectTicket={setSelectedTicketId}
         />
       )}
@@ -169,11 +216,13 @@ function ClientFlowWorkspace() {
           clients={visibleClients}
           milestones={milestones}
           tickets={visibleTickets}
-          onNavigateOnboarding={() => setActiveTab('onboarding')}
+          onNavigateOnboarding={() => navigateToTab('onboarding')}
         />
       )}
 
       {resolvedTab === 'sla' && <SlaPoliciesPage />}
+
+      {resolvedTab === 'architecture' && <ArchitecturePage />}
 
       {resolvedTab === 'settings' && <SettingsPage />}
     </AppShell>

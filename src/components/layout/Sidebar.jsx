@@ -4,6 +4,7 @@ import {
   LifeBuoy,
   Building2,
   ShieldCheck,
+  Network,
   Settings,
   Layers,
   X,
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { id: 'tickets', label: 'SLA Ticket Triage', icon: LifeBuoy, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
   { id: 'clients', label: 'Client Accounts', icon: Building2, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT] },
   { id: 'sla', label: 'SLA & Business Rules', icon: ShieldCheck, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
+  { id: 'architecture', label: 'Architecture', icon: Network, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
   { id: 'settings', label: 'Workspace & Day 2', icon: Settings, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT] },
 ];
 
@@ -56,7 +58,7 @@ export function Sidebar({ activeTab, onSelectTab, userRole, breachedCount, mobil
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-5">
+        <nav aria-label="Primary navigation" className="flex-1 space-y-1 px-3 py-5">
           <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-blue-200/60">
             Workspace
           </p>
@@ -67,11 +69,12 @@ export function Sidebar({ activeTab, onSelectTab, userRole, breachedCount, mobil
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => {
                   onSelectTab(item.id);
                   onCloseMobile();
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 ${
                   isActive
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'text-slate-300 hover:bg-white/8 hover:text-white'
