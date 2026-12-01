@@ -7,7 +7,7 @@ export const TICKET_PRIORITIES = {
     coverage: '24×7',
     description:
       'Production outage, security incident, or complete workflow stoppage with no workaround.',
-    badgeClass: 'bg-rose-50 text-rose-700 ring-rose-200',
+    badgeClass: 'bg-red-500/15 text-red-300 ring-red-500/30',
   },
   P2: {
     code: 'P2',
@@ -17,7 +17,7 @@ export const TICKET_PRIORITIES = {
     coverage: 'Business Hours (Extended on Go-Live)',
     description:
       'Major feature degraded or critical onboarding blocker affecting multiple client users.',
-    badgeClass: 'bg-amber-50 text-amber-700 ring-amber-200',
+    badgeClass: 'bg-amber-500/15 text-amber-300 ring-amber-500/30',
   },
   P3: {
     code: 'P3',
@@ -27,7 +27,7 @@ export const TICKET_PRIORITIES = {
     coverage: 'Business Hours',
     description:
       'Standard functional bug, single-user issue, or non-blocking configuration request.',
-    badgeClass: 'bg-blue-50 text-blue-700 ring-blue-200',
+    badgeClass: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
   },
   P4: {
     code: 'P4',
@@ -37,7 +37,7 @@ export const TICKET_PRIORITIES = {
     coverage: 'Business Hours',
     description:
       'Minor UI polish, documentation inquiry, or general enhancement request.',
-    badgeClass: 'bg-slate-100 text-slate-700 ring-slate-200',
+    badgeClass: 'bg-slate-500/15 text-slate-300 ring-slate-400/25',
   },
 };
 

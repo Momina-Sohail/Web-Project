@@ -2,16 +2,188 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-navy-950: #061326;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #132d52;
-  --color-navy-700: #1e3f6e;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-bg-main: #080B12;
+  --color-bg-secondary: #0D1220;
+  --color-bg-sidebar: #0A0F1A;
+  --color-bg-card: #111827;
+  --color-bg-elevated: #172033;
+  --color-accent-primary: #6366F1;
+  --color-accent-secondary: #38BDF8;
+  --color-status-success: #22C55E;
+  --color-status-warning: #F59E0B;
+  --color-status-critical: #EF4444;
+  --color-text-main: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+}
+
+:root {
+  color-scheme: dark;
+  --cf-bg-main: #080B12;
+  --cf-bg-secondary: #0D1220;
+  --cf-bg-sidebar: #0A0F1A;
+  --cf-bg-card: #111827;
+  --cf-bg-elevated: #172033;
+  --cf-border: rgba(148, 163, 184, 0.14);
+  --cf-border-strong: rgba(148, 163, 184, 0.24);
+  --cf-accent-primary: #6366F1;
+  --cf-accent-secondary: #38BDF8;
 }
 
 @layer base {
+  html,
   body {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #080B12;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080B12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.35);
+  }
+
+  select option {
+    background-color: #111827;
+    color: #F8FAFC;
+  }
+}
+
+/* Keyframes for smooth SaaS micro-interactions */
+@keyframes cfFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cfFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cfModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cfToastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cfPulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes cfBarGrow {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.cf-page-enter {
+  animation: cfFadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-overlay-enter {
+  animation: cfFadeIn 180ms ease-out both;
+}
+
+.cf-modal-enter {
+  animation: cfModalScaleIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-toast-enter {
+  animation: cfToastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-pulse-soft {
+  animation: cfPulseSoft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.cf-bar-enter {
+  animation: cfBarGrow 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cf-card-interactive {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.cf-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.32);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.08);
+}
+
+/* Subtle architectural grid background for hero/login */
+.cf-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-page-enter,
+  .cf-overlay-enter,
+  .cf-modal-enter,
+  .cf-toast-enter,
+  .cf-pulse-soft,
+  .cf-bar-enter {
+    animation: none !important;
+  }
+
+  .cf-card-interactive,
+  * {
+    transition-duration: 0.01ms !important;
   }
 }

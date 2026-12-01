@@ -34,19 +34,16 @@ export function DashboardPage({
 
   return (
     <div className="space-y-6">
-      {/* Role Context Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-xl bg-linear-to-r from-[#0B1F3A] to-[#163968] p-5 text-white shadow-sm sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-[#0D1220] to-[#172033] p-5 text-[#F8FAFC] shadow-lg sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-blue-500/25 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-blue-100">
-              {roleMeta.label} View
-            </span>
-            <span className="text-xs text-blue-200">• {user.title}</span>
+            <Badge tone="indigo">{roleMeta.label} View</Badge>
+            <span className="text-xs text-[#94A3B8]">• {user.title}</span>
           </div>
-          <h2 className="mt-2 text-lg font-semibold tracking-tight">
+          <h2 className="mt-2 text-lg font-semibold tracking-tight text-[#F8FAFC]">
             Welcome back, {user.name}
           </h2>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-blue-100/85">
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#94A3B8]">
             {roleMeta.description}
           </p>
         </div>
@@ -54,21 +51,20 @@ export function DashboardPage({
           <button
             type="button"
             onClick={() => onNavigate('onboarding')}
-            className="rounded-lg bg-white/10 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/20"
+            className="rounded-xl border border-[rgba(148,163,184,0.2)] bg-[#111827] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:bg-[#172033]"
           >
             View Onboarding
           </button>
           <button
             type="button"
             onClick={() => onNavigate('tickets')}
-            className="rounded-lg bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-400"
+            className="rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
           >
             Open Triage Queue
           </button>
         </div>
       </div>
 
-      {/* KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label={user.role === ROLES.CLIENT ? 'Active Onboarding' : 'Client Onboardings'}
@@ -79,7 +75,7 @@ export function DashboardPage({
               : `${clients.filter((c) => c.healthStatus === 'At Risk').length} account flagged At Risk`
           }
           icon={Layers}
-          accent="blue"
+          accent="indigo"
         />
         <StatCard
           label="SLA Compliance"
@@ -104,9 +100,7 @@ export function DashboardPage({
         />
       </div>
 
-      {/* Main Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Triage Spotlight */}
         <Card
           className="lg:col-span-2"
           title="SLA Triage Spotlight"
@@ -115,14 +109,14 @@ export function DashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('tickets')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300"
             >
               All tickets <ArrowRight className="h-3.5 w-3.5" />
             </button>
           }
           noPadding
         >
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[rgba(148,163,184,0.1)]">
             {priorityTickets.map((ticket) => (
               <div
                 key={ticket.id}
@@ -130,11 +124,11 @@ export function DashboardPage({
                   onSelectTicket(ticket.id);
                   onNavigate('tickets');
                 }}
-                className="flex cursor-pointer flex-col justify-between gap-3 px-5 py-4 transition-colors hover:bg-blue-50/40 sm:flex-row sm:items-center"
+                className="flex cursor-pointer flex-col justify-between gap-3 px-5 py-4 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-slate-500">
+                    <span className="font-mono text-xs font-semibold text-sky-400">
                       {ticket.id}
                     </span>
                     <PriorityBadge priority={ticket.priority} />
@@ -145,24 +139,24 @@ export function DashboardPage({
                       </Badge>
                     )}
                   </div>
-                  <p className="truncate text-sm font-medium text-slate-900">
+                  <p className="truncate text-sm font-medium text-[#F8FAFC]">
                     {ticket.subject}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#94A3B8]">
                     {ticket.clientName} · Assigned to {ticket.assigneeName} · Status: {ticket.status}
                   </p>
                 </div>
                 <div className="shrink-0 text-left sm:text-right">
-                  <p className="text-xs font-semibold text-[#0B1F3A]">
+                  <p className="text-xs font-semibold text-[#F8FAFC]">
                     {ticket.sla.phase} SLA
                   </p>
                   <p
                     className={`mt-0.5 text-xs font-medium ${
                       ticket.sla.health === 'Breached'
-                        ? 'text-rose-600'
+                        ? 'text-red-400'
                         : ticket.sla.health === 'At Risk'
-                        ? 'text-amber-600'
-                        : 'text-slate-600'
+                        ? 'text-amber-400'
+                        : 'text-[#94A3B8]'
                     }`}
                   >
                     {ticket.sla.remainingLabel}
@@ -173,7 +167,6 @@ export function DashboardPage({
           </div>
         </Card>
 
-        {/* Onboarding Progress + Activity */}
         <div className="space-y-6">
           <Card
             title="Onboarding Pipeline"
@@ -182,7 +175,7 @@ export function DashboardPage({
               <button
                 type="button"
                 onClick={() => onNavigate('onboarding')}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300"
               >
                 Details <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -195,15 +188,15 @@ export function DashboardPage({
                 return (
                   <div key={client.id} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-800">{client.name}</span>
-                      <span className="font-medium text-blue-700">{progress.percent}%</span>
+                      <span className="font-semibold text-[#F8FAFC]">{client.name}</span>
+                      <span className="font-mono font-medium text-sky-400">{progress.percent}%</span>
                     </div>
                     <ProgressBar
                       value={progress.percent}
-                      tone={progress.blockedCount > 0 ? 'rose' : 'navy'}
+                      tone={progress.blockedCount > 0 ? 'rose' : 'indigo'}
                       size="sm"
                     />
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
                       <span>Stage {client.onboardingStage}: {stageMeta?.name}</span>
                       <span>
                         {progress.completed}/{progress.total} milestones
@@ -222,17 +215,17 @@ export function DashboardPage({
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
                       item.tone === 'rose'
-                        ? 'bg-rose-500'
+                        ? 'bg-red-500'
                         : item.tone === 'blue'
-                        ? 'bg-blue-500'
+                        ? 'bg-sky-400'
                         : item.tone === 'navy'
-                        ? 'bg-[#0B1F3A]'
+                        ? 'bg-indigo-400'
                         : 'bg-slate-400'
                     }`}
                   />
                   <div>
-                    <p className="leading-relaxed text-slate-700">{item.summary}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-400">{item.actor}</p>
+                    <p className="leading-relaxed text-[#F8FAFC]">{item.summary}</p>
+                    <p className="mt-0.5 text-[11px] text-[#94A3B8]">{item.actor}</p>
                   </div>
                 </li>
               ))}

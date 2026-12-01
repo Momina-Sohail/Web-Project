@@ -155,3 +155,14 @@ export async function reassignClientAgentRequest(clientId, agent) {
   });
   return response.data;
 }
+
+export async function updateClientRequest(clientId, patch) {
+  const response = await apiClient.request({
+    method: 'PATCH',
+    path: `/api/clients/${clientId}`,
+    body: patch,
+    simulateDelayMs: 140,
+    localHandler: () => ({ clientId, patch }),
+  });
+  return response.data;
+}

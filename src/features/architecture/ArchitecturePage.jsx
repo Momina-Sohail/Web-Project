@@ -44,29 +44,30 @@ export function ArchitecturePage() {
       {/* Phase 1/2 vs Day 2 Boundary Banner */}
       <section
         aria-labelledby="arch-status-heading"
-        className="rounded-xl border border-blue-200 bg-linear-to-r from-[#0B1F3A] to-[#132D52] p-6 text-white shadow-sm"
+        className="relative overflow-hidden rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-[#0D1220] via-[#111827] to-[#172033] p-6 shadow-xl shadow-black/30"
       >
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="max-w-3xl space-y-2">
+        <div
+          className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="max-w-3xl space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200 ring-1 ring-emerald-400/30">
-                Frontend Implemented (Phase 1 &amp; 2)
-              </span>
-              <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200 ring-1 ring-amber-400/30">
-                Backend &amp; RLS Planned (Day 2)
-              </span>
+              <Badge tone="emerald">Implemented Day 1 Frontend</Badge>
+              <Badge tone="amber">Planned Day 2 Backend &amp; Database RLS</Badge>
             </div>
-            <h2 id="arch-status-heading" className="text-xl font-bold tracking-tight">
+            <h2 id="arch-status-heading" className="text-xl font-bold tracking-tight text-[#F8FAFC]">
               ClientFlow System Architecture &amp; Day 2 Blueprint
             </h2>
-            <p className="text-xs leading-relaxed text-blue-100/90 sm:text-sm">
-              ClientFlow currently operates as a React + Vite frontend backed by in-memory mock data and a deterministic client-side SLA engine. The REST API contract, Supabase JWT verification, and PostgreSQL Row-Level Security (RLS) documented below are <strong>planned Day 2 milestones</strong>—not yet running on a backend server.
+            <p className="text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
+              ClientFlow currently operates as a React + Vite frontend backed by in-memory mock data and a deterministic client-side SLA engine. The REST API contract, Supabase JWT verification, and PostgreSQL Row-Level Security (RLS) documented below are{' '}
+              <strong className="text-[#F8FAFC]">planned Day 2 milestones</strong>—not yet running on a live backend server.
             </p>
           </div>
-          <div className="flex shrink-0 flex-col gap-1.5 rounded-lg bg-white/10 p-3.5 text-xs">
-            <span className="font-semibold text-blue-100">Route</span>
-            <code className="font-mono text-sm font-bold text-white">/architecture</code>
-            <span className="text-[11px] text-blue-200/80">Spec: ARCHITECTURE.md</span>
+          <div className="flex shrink-0 flex-col gap-1 rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0D1220] p-4 text-xs">
+            <span className="font-semibold text-[#94A3B8]">Public Route</span>
+            <code className="font-mono text-sm font-bold text-sky-400">/architecture</code>
+            <span className="text-[11px] text-slate-500">Spec: ARCHITECTURE.md</span>
           </div>
         </div>
       </section>
@@ -79,194 +80,194 @@ export function ArchitecturePage() {
               Visual System Architecture Diagram (5 Layers)
             </span>
           }
-          subtitle="Clear separation between active frontend modules and planned Day 2 backend, auth, and database layers"
+          subtitle="Clear separation between implemented Day 1 frontend modules and planned Day 2 backend, auth, and database layers"
           action={
-            <div className="flex items-center gap-2 text-[11px]">
-              <Badge tone="emerald">Implemented Now</Badge>
-              <Badge tone="amber">Planned (Day 2)</Badge>
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <Badge tone="emerald">Implemented Day 1</Badge>
+              <Badge tone="amber">Planned Day 2</Badge>
             </div>
           }
         >
-          {/* External Hosting Layer */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-4">
+          {/* Layer 5: Hosting & Deployment Layer */}
+          <div className="rounded-2xl border border-[rgba(148,163,184,0.16)] bg-[#0D1220] p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Cloud className="h-4 w-4 text-[#0B1F3A]" aria-hidden="true" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                  1. External Hosting &amp; CI/CD Layer (Freemium Stack)
+                <Cloud className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                  5. Hosting &amp; Deployment Layer
                 </h3>
               </div>
               <Badge tone="blue">GitHub + Vercel + Supabase Cloud</Badge>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
+              <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#0B1F3A]">GitHub</span>
+                  <span className="font-semibold text-[#F8FAFC]">GitHub</span>
                   <Badge tone="emerald">Active</Badge>
                 </div>
-                <p className="mt-1 text-slate-600">Source repository &amp; PR triggers to Vercel.</p>
+                <p className="mt-1 text-[#94A3B8]">Source repository &amp; PR triggers to Vercel.</p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
+              <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#0B1F3A]">Vercel Edge + Serverless</span>
+                  <span className="font-semibold text-[#F8FAFC]">Vercel Edge + Serverless</span>
                   <Badge tone="blue">Deploy Ready</Badge>
                 </div>
-                <p className="mt-1 text-slate-600">Serves Vite SPA bundle &amp; Day 2 `/api/*` handlers.</p>
+                <p className="mt-1 text-[#94A3B8]">Serves Vite SPA bundle &amp; Day 2 `/api/*` handlers.</p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
+              <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] p-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#0B1F3A]">Supabase Cloud</span>
+                  <span className="font-semibold text-[#F8FAFC]">Supabase Cloud</span>
                   <Badge tone="amber">Planned Day 2</Badge>
                 </div>
-                <p className="mt-1 text-slate-600">Hosted Auth, PostgreSQL &amp; RLS enforcement.</p>
+                <p className="mt-1 text-[#94A3B8]">Hosted Auth, PostgreSQL &amp; RLS enforcement.</p>
               </div>
             </div>
           </div>
 
-          <div className="flex justify-center py-2" aria-hidden="true">
-            <ArrowDown className="h-5 w-5 text-blue-600" />
+          <div className="flex flex-col items-center py-2 text-[10px] font-mono text-sky-400" aria-hidden="true">
+            <ArrowDown className="h-5 w-5" />
           </div>
 
           {/* Core 4-Column Horizontal Flow on Desktop, Vertical on Mobile */}
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-4">
-            {/* Frontend Layer */}
-            <div className="flex flex-col justify-between rounded-xl border-2 border-blue-500 bg-blue-50/40 p-4">
+            {/* 1. Frontend Layer */}
+            <div className="flex flex-col justify-between rounded-2xl border border-emerald-500/40 bg-emerald-500/[0.06] p-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                    <Layers className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                    2. Frontend Layer
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                    <Layers className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                    1. Frontend
                   </span>
-                  <Badge tone="emerald">Live Now</Badge>
+                  <Badge tone="emerald">Day 1 Live</Badge>
                 </div>
-                <p className="mt-1 text-[11px] font-medium text-blue-800">
+                <p className="mt-1 text-[11px] font-medium text-emerald-300">
                   React 19 + Vite 8 + Tailwind v4
                 </p>
-                <ul className="mt-3 space-y-2 text-xs text-slate-700">
-                  <li className="rounded-md border border-blue-100 bg-white px-2.5 py-1.5">
-                    <strong>Role-Aware UI:</strong> Admin, Agent &amp; Client views
+                <ul className="mt-3 space-y-2 text-xs text-[#94A3B8]">
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">Role-Aware UI:</strong> Admin, Agent &amp; Client views
                   </li>
-                  <li className="rounded-md border border-blue-100 bg-white px-2.5 py-1.5">
-                    <strong>UX Route Guards:</strong> <code className="text-[11px]">AuthContext</code> + <code className="text-[11px]">PERMISSIONS</code>
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">UX Guards:</strong> <code className="text-sky-300">AuthContext</code> + <code className="text-sky-300">PERMISSIONS</code>
                   </li>
-                  <li className="rounded-md border border-blue-100 bg-white px-2.5 py-1.5">
-                    <strong>Service Adapters:</strong> <code className="text-[11px]">src/services/*</code> + <code className="text-[11px]">slaEngine.js</code>
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">SLA Engine:</strong> <code className="text-sky-300">slaEngine.js</code> (client-side)
                   </li>
-                  <li className="rounded-md border border-blue-100 bg-white px-2.5 py-1.5">
-                    <strong>Active Data:</strong> In-memory <code className="text-[11px]">mockData.js</code>
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">State:</strong> In-memory <code className="text-sky-300">mockData.js</code>
                   </li>
                 </ul>
               </div>
-              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-blue-700">
-                <span>Day 2 Cutover via Service Layer</span>
+              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-emerald-300">
+                <span>Calls Service Adapters</span>
                 <ArrowRight className="hidden h-3.5 w-3.5 xl:inline" aria-hidden="true" />
               </div>
             </div>
 
-            {/* API Layer */}
-            <div className="flex flex-col justify-between rounded-xl border border-dashed border-amber-400 bg-amber-50/30 p-4">
+            {/* 2. Service / API Layer */}
+            <div className="flex flex-col justify-between rounded-2xl border border-dashed border-amber-500/45 bg-amber-500/[0.05] p-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                    <Server className="h-4 w-4 text-amber-600" aria-hidden="true" />
-                    3. API Layer
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                    <Server className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                    2. Service / API
                   </span>
                   <Badge tone="amber">Planned Day 2</Badge>
                 </div>
-                <p className="mt-1 text-[11px] font-medium text-amber-800">
-                  Vercel Serverless / Edge Functions
+                <p className="mt-1 text-[11px] font-medium text-amber-300">
+                  Adapter Boundary → Vercel /api/*
                 </p>
-                <ul className="mt-3 space-y-2 font-mono text-[11px] text-slate-700">
-                  <li className="rounded-md border border-amber-200/80 bg-white px-2.5 py-1.5">
+                <ul className="mt-3 space-y-2 font-mono text-[11px] text-[#94A3B8]">
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2 text-sky-300">
                     POST /api/auth/login
                   </li>
-                  <li className="rounded-md border border-amber-200/80 bg-white px-2.5 py-1.5">
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2 text-sky-300">
                     GET /api/clients
                   </li>
-                  <li className="rounded-md border border-amber-200/80 bg-white px-2.5 py-1.5">
-                    POST /api/onboarding &amp; PATCH milestones
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2 text-sky-300">
+                    POST /api/onboarding &amp; PATCH
                   </li>
-                  <li className="rounded-md border border-amber-200/80 bg-white px-2.5 py-1.5">
-                    GET/POST /api/tickets, PATCH status, GET sla
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] px-3 py-2 text-sky-300">
+                    /api/tickets &amp; /sla
                   </li>
                 </ul>
               </div>
-              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-slate-600">
-                <span>Verifies JWT &amp; Calls DB</span>
+              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-amber-300">
+                <span>Verifies JWT Claims</span>
                 <ArrowRight className="hidden h-3.5 w-3.5 xl:inline" aria-hidden="true" />
               </div>
             </div>
 
-            {/* Authentication Layer */}
-            <div className="flex flex-col justify-between rounded-xl border border-dashed border-amber-400 bg-slate-50 p-4">
+            {/* 3. Authentication Layer */}
+            <div className="flex flex-col justify-between rounded-2xl border border-dashed border-amber-500/45 bg-[#0D1220] p-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                    <KeyRound className="h-4 w-4 text-blue-700" aria-hidden="true" />
-                    4. Auth Layer
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                    <KeyRound className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+                    3. Authentication
                   </span>
                   <Badge tone="amber">Planned Day 2</Badge>
                 </div>
-                <p className="mt-1 text-[11px] font-medium text-slate-600">
+                <p className="mt-1 text-[11px] font-medium text-indigo-300">
                   Supabase Auth &amp; JWT Claims
                 </p>
-                <ul className="mt-3 space-y-2 text-xs text-slate-700">
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    Signed JWT access tokens with <code className="text-[11px]">role</code> &amp; <code className="text-[11px]">organization_id</code>
+                <ul className="mt-3 space-y-2 text-xs text-[#94A3B8]">
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    Signed JWT tokens with <code className="text-sky-300">role</code> &amp; <code className="text-sky-300">organization_id</code>
                   </li>
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    Replaces Phase 1–2 demo role switcher in <code className="text-[11px]">authService.js</code>
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    Replaces Day 1 demo switcher in <code className="text-sky-300">authService.js</code>
                   </li>
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    Server-only <code className="text-[11px]">SERVICE_ROLE_KEY</code> isolated from browser
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    Server <code className="text-sky-300">SERVICE_ROLE_KEY</code> isolated from Vite
                   </li>
                 </ul>
               </div>
-              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-slate-600">
+              <div className="mt-3 flex items-center justify-end gap-1 text-[11px] font-semibold text-indigo-300">
                 <span>Passes Claims to RLS</span>
                 <ArrowRight className="hidden h-3.5 w-3.5 xl:inline" aria-hidden="true" />
               </div>
             </div>
 
-            {/* Database Layer */}
-            <div className="flex flex-col justify-between rounded-xl border border-dashed border-amber-400 bg-slate-50 p-4">
+            {/* 4. Database Layer */}
+            <div className="flex flex-col justify-between rounded-2xl border border-dashed border-amber-500/45 bg-[#0D1220] p-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                    <Database className="h-4 w-4 text-[#0B1F3A]" aria-hidden="true" />
-                    5. Database Layer
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+                    <Database className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                    4. Database
                   </span>
                   <Badge tone="amber">Planned Day 2</Badge>
                 </div>
-                <p className="mt-1 text-[11px] font-medium text-slate-600">
+                <p className="mt-1 text-[11px] font-medium text-sky-300">
                   Supabase PostgreSQL + RLS
                 </p>
-                <ul className="mt-3 space-y-2 text-xs text-slate-700">
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    <strong>Tables:</strong> <code className="text-[11px]">clients</code>, <code className="text-[11px]">milestones</code>, <code className="text-[11px]">tickets</code>, <code className="text-[11px]">sla_events</code>
+                <ul className="mt-3 space-y-2 text-xs text-[#94A3B8]">
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">Tables:</strong> <code className="text-sky-300">clients</code>, <code className="text-sky-300">milestones</code>, <code className="text-sky-300">tickets</code>, <code className="text-sky-300">sla_events</code>
                   </li>
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    <strong>RLS Policy:</strong> Tenant isolation via <code className="text-[11px]">organization_id</code>
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">RLS Policy:</strong> Tenant isolation via <code className="text-sky-300">organization_id</code>
                   </li>
-                  <li className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5">
-                    <strong>Projection:</strong> Strips <code className="text-[11px]">internal_note</code> for Client role
+                  <li className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#111827] px-3 py-2">
+                    <strong className="text-[#F8FAFC]">Projection:</strong> Strips <code className="text-sky-300">internal_note</code> for Clients
                   </li>
                 </ul>
               </div>
-              <div className="mt-3 text-right text-[11px] font-semibold text-slate-500">
-                Defense-in-Depth Persistence
+              <div className="mt-3 text-right text-[11px] font-semibold text-[#94A3B8]">
+                Database Security Boundary
               </div>
             </div>
           </div>
         </Card>
       </section>
 
-      {/* Section 1: Frontend Architecture (React + Vite) */}
+      {/* Section 1: Frontend Architecture */}
       <section aria-labelledby="frontend-arch-heading">
         <Card
           title={
             <span id="frontend-arch-heading" className="inline-flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-blue-600" aria-hidden="true" />
+              <Cpu className="h-4 w-4 text-emerald-400" aria-hidden="true" />
               1. Frontend Architecture (React + Vite) — Implemented
             </span>
           }
@@ -274,22 +275,22 @@ export function ArchitecturePage() {
           action={<Badge tone="emerald">Live in Browser</Badge>}
         >
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 text-xs">
-              <h4 className="font-semibold text-[#0B1F3A]">Presentation &amp; Routing</h4>
-              <p className="mt-1.5 leading-relaxed text-slate-600">
-                Built with React 19, Vite 8, and Tailwind CSS v4. <code className="text-blue-700">src/App.jsx</code> syncs tab state with browser paths (<code className="text-blue-700">/architecture</code>, <code className="text-blue-700">/onboarding</code>, <code className="text-blue-700">/tickets</code>) and enforces responsive layout via <code className="text-blue-700">AppShell</code>.
+            <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4 text-xs">
+              <h4 className="font-semibold text-[#F8FAFC]">Presentation &amp; Routing</h4>
+              <p className="mt-1.5 leading-relaxed text-[#94A3B8]">
+                Built with React 19, Vite 8, and Tailwind CSS v4. <code className="text-sky-300">src/App.jsx</code> syncs tab state with browser paths (<code className="text-sky-300">/architecture</code>, <code className="text-sky-300">/onboarding</code>, <code className="text-sky-300">/tickets</code>) inside <code className="text-sky-300">AppShell</code>.
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 text-xs">
-              <h4 className="font-semibold text-[#0B1F3A]">Service Adapter Boundary</h4>
-              <p className="mt-1.5 leading-relaxed text-slate-600">
-                Pages never query Supabase directly. All operations flow through <code className="text-blue-700">authService.js</code>, <code className="text-blue-700">onboardingService.js</code>, <code className="text-blue-700">ticketService.js</code>, and <code className="text-blue-700">supabaseClient.js</code> for zero-rewrite Day 2 cutover.
+            <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4 text-xs">
+              <h4 className="font-semibold text-[#F8FAFC]">Service Adapter Boundary</h4>
+              <p className="mt-1.5 leading-relaxed text-[#94A3B8]">
+                Pages never query Supabase directly. All operations flow through <code className="text-sky-300">authService.js</code>, <code className="text-sky-300">onboardingService.js</code>, <code className="text-sky-300">ticketService.js</code>, and <code className="text-sky-300">supabaseClient.js</code>.
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 text-xs">
-              <h4 className="font-semibold text-[#0B1F3A]">Deterministic Business Rules</h4>
-              <p className="mt-1.5 leading-relaxed text-slate-600">
-                <code className="text-blue-700">slaRules.js</code>, <code className="text-blue-700">slaEngine.js</code>, and <code className="text-blue-700">canCompleteMilestone()</code> execute P1–P4 SLA math and 5-stage onboarding gate checks identically in UI and future backend services.
+            <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4 text-xs">
+              <h4 className="font-semibold text-[#F8FAFC]">Deterministic Business Rules</h4>
+              <p className="mt-1.5 leading-relaxed text-[#94A3B8]">
+                <code className="text-sky-300">slaRules.js</code>, <code className="text-sky-300">slaEngine.js</code>, and <code className="text-sky-300">canCompleteMilestone()</code> execute P1–P4 SLA math and 5-stage onboarding gate checks identically across views.
               </p>
             </div>
           </div>
@@ -301,7 +302,7 @@ export function ArchitecturePage() {
         <Card
           title={
             <span id="api-contract-heading" className="inline-flex items-center gap-2">
-              <Server className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              <Server className="h-4 w-4 text-amber-400" aria-hidden="true" />
               2. Planned Day 2 REST API Endpoints
             </span>
           }
@@ -316,10 +317,10 @@ export function ArchitecturePage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setEndpointGroup(group)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                    className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-[#0B1F3A] text-white'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'bg-indigo-500 text-white'
+                        : 'border border-[rgba(148,163,184,0.18)] bg-[#0D1220] text-[#94A3B8] hover:text-white'
                     }`}
                   >
                     {group}
@@ -331,8 +332,8 @@ export function ArchitecturePage() {
           noPadding
         >
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-              <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+            <table className="min-w-full divide-y divide-[rgba(148,163,184,0.12)] text-left text-xs">
+              <thead className="bg-[#0D1220] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
                 <tr>
                   <th scope="col" className="px-5 py-3.5">Method</th>
                   <th scope="col" className="px-5 py-3.5">Endpoint Path</th>
@@ -341,17 +342,17 @@ export function ArchitecturePage() {
                   <th scope="col" className="px-5 py-3.5">Implementation Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-white">
+              <tbody className="divide-y divide-[rgba(148,163,184,0.08)]">
                 {filteredEndpoints.map((ep) => (
-                  <tr key={`${ep.method}-${ep.path}`} className="hover:bg-slate-50/70">
+                  <tr key={`${ep.method}-${ep.path}`} className="transition-colors hover:bg-white/[0.02]">
                     <td className="px-5 py-3.5">
                       <Badge tone={METHOD_BADGE[ep.method] || 'slate'}>{ep.method}</Badge>
                     </td>
-                    <td className="px-5 py-3.5 font-mono font-semibold text-[#0B1F3A]">
+                    <td className="px-5 py-3.5 font-mono font-semibold text-sky-400">
                       {ep.path}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-700">{ep.roles}</td>
-                    <td className="max-w-md px-5 py-3.5 leading-relaxed text-slate-600">
+                    <td className="px-5 py-3.5 text-[#F8FAFC]">{ep.roles}</td>
+                    <td className="max-w-md px-5 py-3.5 leading-relaxed text-[#94A3B8]">
                       {ep.summary}
                     </td>
                     <td className="px-5 py-3.5">
@@ -370,16 +371,14 @@ export function ArchitecturePage() {
 
       {/* Section 3: Three Security Boundaries */}
       <section aria-labelledby="security-boundaries-heading">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 id="security-boundaries-heading" className="inline-flex items-center gap-2 text-base font-bold text-[#0B1F3A]">
-              <ShieldCheck className="h-5 w-5 text-blue-600" aria-hidden="true" />
-              3. Three Security Boundaries
-            </h3>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Clear separation between current frontend UX guards and planned Day 2 server &amp; database enforcement
-            </p>
-          </div>
+        <div className="mb-3">
+          <h3 id="security-boundaries-heading" className="inline-flex items-center gap-2 text-base font-bold text-[#F8FAFC]">
+            <ShieldCheck className="h-5 w-5 text-sky-400" aria-hidden="true" />
+            3. Three Security Boundaries
+          </h3>
+          <p className="mt-0.5 text-xs text-[#94A3B8]">
+            Clear separation between current frontend UX guards and planned Day 2 server &amp; database enforcement
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -387,25 +386,25 @@ export function ArchitecturePage() {
             <Card key={b.id} className="flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-[#0B1F3A] px-2 py-0.5 font-mono text-xs font-bold text-white">
+                  <span className="rounded-lg bg-indigo-500/20 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-300 ring-1 ring-indigo-500/30">
                     Boundary {b.number}
                   </span>
                   <Badge tone="blue">{b.nowStatus}</Badge>
                 </div>
-                <h4 className="text-sm font-bold text-[#0B1F3A]">{b.title}</h4>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
-                  <p className="flex items-center gap-1.5 font-semibold text-slate-800">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                <h4 className="text-sm font-bold text-[#F8FAFC]">{b.title}</h4>
+                <div className="rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-3 text-xs">
+                  <p className="flex items-center gap-1.5 font-semibold text-emerald-300">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                     Current (Frontend Only)
                   </p>
-                  <p className="mt-1 leading-relaxed text-slate-600">{b.currentBehavior}</p>
+                  <p className="mt-1 leading-relaxed text-[#94A3B8]">{b.currentBehavior}</p>
                 </div>
-                <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-3 text-xs">
-                  <p className="flex items-center gap-1.5 font-semibold text-amber-900">
-                    <CalendarClock className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-3 text-xs">
+                  <p className="flex items-center gap-1.5 font-semibold text-amber-300">
+                    <CalendarClock className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
                     {b.day2Status}
                   </p>
-                  <p className="mt-1 leading-relaxed text-slate-700">{b.day2Plan}</p>
+                  <p className="mt-1 leading-relaxed text-[#94A3B8]">{b.day2Plan}</p>
                 </div>
               </div>
             </Card>
@@ -418,7 +417,7 @@ export function ArchitecturePage() {
         <Card
           title={
             <span id="sla-workflow-heading" className="inline-flex items-center gap-2">
-              <Clock className="h-4 w-4 text-blue-600" aria-hidden="true" />
+              <Clock className="h-4 w-4 text-sky-400" aria-hidden="true" />
               4. SLA Calculation &amp; Escalation Workflow
             </span>
           }
@@ -428,19 +427,19 @@ export function ArchitecturePage() {
             {SLA_WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                className="flex flex-col justify-between rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0B1F3A] text-xs font-bold text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 font-mono text-xs font-bold text-indigo-300 ring-1 ring-indigo-500/30">
                       {item.step}
                     </span>
-                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
+                    <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300 ring-1 ring-sky-500/25">
                       {item.runtime}
                     </span>
                   </div>
-                  <h4 className="mt-3 text-xs font-bold text-[#0B1F3A]">{item.title}</h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <h4 className="mt-3 text-xs font-bold text-[#F8FAFC]">{item.title}</h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
                     {item.detail}
                   </p>
                 </div>
@@ -455,7 +454,7 @@ export function ArchitecturePage() {
         <Card
           title={
             <span id="freemium-stack-heading" className="inline-flex items-center gap-2">
-              <GitBranch className="h-4 w-4 text-blue-600" aria-hidden="true" />
+              <GitBranch className="h-4 w-4 text-indigo-400" aria-hidden="true" />
               5. Freemium Infrastructure Stack
             </span>
           }
@@ -465,16 +464,16 @@ export function ArchitecturePage() {
             {FREEMIUM_STACK.map((tech) => (
               <div
                 key={tech.name}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                className="cf-card-interactive rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-blue-700">{tech.tier}</span>
+                  <span className="text-xs font-semibold text-sky-400">{tech.tier}</span>
                   <Badge tone={tech.phase.includes('Planned') ? 'amber' : 'emerald'}>
                     {tech.phase}
                   </Badge>
                 </div>
-                <h4 className="mt-2 text-sm font-bold text-[#0B1F3A]">{tech.name}</h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{tech.role}</p>
+                <h4 className="mt-2.5 text-sm font-bold text-[#F8FAFC]">{tech.name}</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{tech.role}</p>
               </div>
             ))}
           </div>

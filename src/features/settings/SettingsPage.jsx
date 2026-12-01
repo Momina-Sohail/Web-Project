@@ -32,25 +32,29 @@ export function SettingsPage() {
             </Badge>
           }
         >
-          <div className="space-y-4 text-xs text-slate-600">
-            <div className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-              <Database className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+          <div className="space-y-4 text-xs text-[#94A3B8]">
+            <div className="flex items-start gap-3 rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4">
+              <Database className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#0B1F3A]">
-                  Active Data Provider: <code className="text-blue-700">{DATA_PROVIDER_MODE}</code>
+                <p className="font-semibold text-[#F8FAFC]">
+                  Active Data Provider:{' '}
+                  <code className="text-sky-300">{DATA_PROVIDER_MODE}</code>
                 </p>
                 <p className="mt-1 leading-relaxed">
-                  All UI modules read through <code>src/services/</code> adapters. Connecting Supabase on Day 2 requires zero component rewrites.
+                  All UI modules read through <code className="text-indigo-300">src/services/</code> adapters. Connecting Supabase on Day 2 requires zero component rewrites.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1F3A]" />
+            <div className="flex items-start gap-3 rounded-xl border border-[rgba(148,163,184,0.14)] bg-[#0D1220] p-4">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" aria-hidden="true" />
               <div>
-                <p className="font-semibold text-[#0B1F3A]">Secret Hygiene Enforced</p>
+                <p className="font-semibold text-[#F8FAFC]">Secret Hygiene Enforced</p>
                 <p className="mt-1 leading-relaxed">
-                  Only <code>.env.example</code> placeholders are committed. Real <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> belong strictly in untracked <code>.env.local</code>.
+                  Only <code className="text-sky-300">.env.example</code> placeholders are committed. Real{' '}
+                  <code className="text-sky-300">VITE_SUPABASE_URL</code> and{' '}
+                  <code className="text-sky-300">VITE_SUPABASE_ANON_KEY</code> belong strictly in untracked{' '}
+                  <code className="text-sky-300">.env.local</code>.
                 </p>
               </div>
             </div>
@@ -59,29 +63,29 @@ export function SettingsPage() {
 
         {/* Architecture Overview */}
         <Card
-          title="Phase 1 Service Layer Architecture"
+          title="Day 1 Service Layer Architecture"
           subtitle="Clean frontend modules mapped to Day 2 tables & RLS"
         >
-          <ul className="space-y-2.5 text-xs text-slate-600">
-            <li className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2">
-              <span className="font-mono text-[#0B1F3A]">src/lib/supabaseClient.js</span>
+          <ul className="space-y-2.5 text-xs text-[#94A3B8]">
+            <li className="flex items-center justify-between rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#0D1220] px-3.5 py-2.5">
+              <span className="font-mono text-[#F8FAFC]">src/lib/supabaseClient.js</span>
               <Badge tone="slate">SDK Boundary</Badge>
             </li>
-            <li className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2">
-              <span className="font-mono text-[#0B1F3A]">src/services/authService.js</span>
-              <Badge tone="blue">Auth & RBAC</Badge>
+            <li className="flex items-center justify-between rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#0D1220] px-3.5 py-2.5">
+              <span className="font-mono text-[#F8FAFC]">src/services/authService.js</span>
+              <Badge tone="blue">Auth &amp; RBAC</Badge>
             </li>
-            <li className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2">
-              <span className="font-mono text-[#0B1F3A]">src/services/onboardingService.js</span>
-              <Badge tone="blue">Milestones & Gates</Badge>
+            <li className="flex items-center justify-between rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#0D1220] px-3.5 py-2.5">
+              <span className="font-mono text-[#F8FAFC]">src/services/onboardingService.js</span>
+              <Badge tone="blue">Milestones &amp; Gates</Badge>
             </li>
-            <li className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2">
-              <span className="font-mono text-[#0B1F3A]">src/services/ticketService.js</span>
-              <Badge tone="blue">Triage & Escalations</Badge>
+            <li className="flex items-center justify-between rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#0D1220] px-3.5 py-2.5">
+              <span className="font-mono text-[#F8FAFC]">src/services/ticketService.js</span>
+              <Badge tone="blue">Triage &amp; Escalations</Badge>
             </li>
-            <li className="flex items-center justify-between rounded-lg border border-slate-100 px-3 py-2">
-              <span className="font-mono text-[#0B1F3A]">src/services/slaEngine.js</span>
-              <Badge tone="navy">Pure SLA Rules</Badge>
+            <li className="flex items-center justify-between rounded-xl border border-[rgba(148,163,184,0.12)] bg-[#0D1220] px-3.5 py-2.5">
+              <span className="font-mono text-[#F8FAFC]">src/services/slaEngine.js</span>
+              <Badge tone="indigo">Pure SLA Rules</Badge>
             </li>
           </ul>
         </Card>
@@ -90,13 +94,13 @@ export function SettingsPage() {
       {/* Role Permission Matrix */}
       <Card
         title="Role-Based Access Control (RBAC) Matrix"
-        subtitle="Enforced in Phase 1 UI and mapped to Supabase Row-Level Security (RLS) on Day 2"
-        action={<Shield className="h-4 w-4 text-blue-600" />}
+        subtitle="Enforced in Day 1 UI and mapped to Supabase Row-Level Security (RLS) on Day 2"
+        action={<Shield className="h-4 w-4 text-indigo-400" aria-hidden="true" />}
         noPadding
       >
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-            <thead className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <table className="min-w-full divide-y divide-[rgba(148,163,184,0.12)] text-left text-xs">
+            <thead className="bg-[#0D1220] text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
               <tr>
                 <th className="px-5 py-3.5">Capability</th>
                 <th className="px-5 py-3.5 text-center">{ROLE_META[ROLES.WORKSPACE_ADMIN].label}</th>
@@ -104,18 +108,18 @@ export function SettingsPage() {
                 <th className="px-5 py-3.5 text-center">{ROLE_META[ROLES.CLIENT].label}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-[rgba(148,163,184,0.08)]">
               {PERMISSION_LABELS.map((perm) => (
-                <tr key={perm.key}>
-                  <td className="px-5 py-3 font-medium text-slate-800">{perm.label}</td>
+                <tr key={perm.key} className="hover:bg-white/[0.02]">
+                  <td className="px-5 py-3 font-medium text-[#F8FAFC]">{perm.label}</td>
                   {[ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT].map((r) => (
                     <td key={r} className="px-5 py-3 text-center">
                       {PERMISSIONS[r][perm.key] ? (
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                          <Check className="h-3.5 w-3.5" />
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300 ring-1 ring-indigo-500/30">
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                       ) : (
-                        <span className="text-slate-300">—</span>
+                        <span className="text-slate-600">—</span>
                       )}
                     </td>
                   ))}
