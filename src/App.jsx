@@ -24,6 +24,7 @@ import {
 import {
   createClientRequest,
   getVisibleClients,
+  reassignClientAgentRequest,
   updateMilestoneRequest,
 } from './services/onboardingService';
 import {
@@ -98,6 +99,9 @@ function ClientFlowWorkspace() {
   const [milestones, setMilestones] = useState(INITIAL_MILESTONES);
   const [tickets, setTickets] = useState(INITIAL_TICKETS);
   const [selectedTicketId, setSelectedTicketId] = useState(INITIAL_TICKETS[0].id);
+  const [selectedOnboardingClientId, setSelectedOnboardingClientId] = useState(
+    INITIAL_CLIENTS[0].id
+  );
   const [globalError, setGlobalError] = useState(null);
   const [workspaceLoading, setWorkspaceLoading] = useState(false);
 
@@ -210,19 +214,25 @@ function ClientFlowWorkspace() {
     }
   }
 
-  function handleReassignClientAgent(clientId, nextAgentId) {
+  async function handleReassignClientAgent(clientId, nextAgentId) {
+    setGlobalError(null);
     const agent = TEAM_AGENTS.find((a) => a.id === nextAgentId);
-    setClients((prev) =>
-      prev.map((c) =>
-        c.id === clientId
-          ? {
-              ...c,
-              primaryAgentId: nextAgentId,
-              primaryAgentName: agent?.name || c.primaryAgentName,
-            }
-          : c
-      )
-    );
+    try {
+      const updated = await reassignClientAgentRequest(clientId, agent);
+      setClients((prev) =>
+        prev.map((c) =>
+          c.id === clientId
+            ? {
+                ...c,
+                primaryAgentId: updated.primaryAgentId,
+                primaryAgentName: updated.primaryAgentName,
+              }
+            : c
+        )
+      );
+    } catch (err) {
+      setGlobalError(normalizeError(err));
+    }
   }
 
   // Public /architecture view when unauthenticated (lets judges inspect /architecture immediately)
@@ -349,6 +359,7 @@ function ClientFlowWorkspace() {
               <OnboardingPage
                 clients={visibleClients}
                 milestones={milestones}
+                initialClientId={selectedOnboardingClientId}
                 onUpdateMilestoneStatus={handleUpdateMilestoneStatus}
               />
             </ProtectedRoute>
@@ -369,6 +380,7 @@ function ClientFlowWorkspace() {
                 onUpdateTicket={handleUpdateTicket}
                 onCreateTicket={handleCreateTicket}
                 searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
               />
             </ProtectedRoute>
           )}
@@ -384,12 +396,25 @@ function ClientFlowWorkspace() {
                 clients={visibleClients}
                 milestones={milestones}
                 tickets={visibleTickets}
-                onNavigateOnboarding={() => navigateToTab('onboarding')}
+                searchQuery={searchQuery}
+                onNavigateOnboarding={(clientId) => {
+                  if (clientId) setSelectedOnboardingClientId(clientId);
+                  navigateToTab('onboarding');
+                }}
               />
             </ProtectedRoute>
           )}
 
-          {resolvedTab === 'sla' && <SlaPoliciesPage />}
+          {resolvedTab === 'sla' && (
+            <ProtectedRoute
+              allowedRoles={[ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT]}
+              attemptedPath="/sla"
+              onUnauthorizedRedirect={() => navigateToTab(roleHomeTab)}
+              onLogout={handleLogout}
+            >
+              <SlaPoliciesPage />
+            </ProtectedRoute>
+          )}
 
           {resolvedTab === 'architecture' && <ArchitecturePage />}
 

@@ -132,3 +132,26 @@ export async function createClientRequest(payload) {
   });
   return response.data;
 }
+
+export async function reassignClientAgentRequest(clientId, agent) {
+  const response = await apiClient.request({
+    method: 'PATCH',
+    path: `/api/clients/${clientId}/agent`,
+    body: { primaryAgentId: agent?.id },
+    simulateDelayMs: 120,
+    localHandler: () => {
+      if (!agent) {
+        throw new ApiError('Selected Support Agent not found.', {
+          status: 404,
+          code: 'AGENT_NOT_FOUND',
+        });
+      }
+      return {
+        clientId,
+        primaryAgentId: agent.id,
+        primaryAgentName: agent.name,
+      };
+    },
+  });
+  return response.data;
+}

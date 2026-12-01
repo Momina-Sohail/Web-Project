@@ -86,9 +86,9 @@ export function AgentDashboard({
           accent="blue"
         />
         <StatCard
-          label="Critical &amp; High"
+          label="Critical & High"
           value={criticalOrHigh}
-          hint="P1 (15m resp) &amp; P2 (1h resp)"
+          hint="P1 (15m resp) & P2 (1h resp)"
           icon={AlertTriangle}
           accent="amber"
         />
@@ -112,7 +112,7 @@ export function AgentDashboard({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card
           className="lg:col-span-8"
-          title="Assigned Ticket Triage &amp; Status Management"
+          title="Assigned Ticket Triage & Status Management"
           subtitle="Live SLA countdown indicators update every second"
           action={
             <div className="flex flex-wrap items-center gap-2">

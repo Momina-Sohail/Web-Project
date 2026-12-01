@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, Lock, AlertCircle, Calendar } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { MilestoneStatusBadge } from '../../components/ui/SlaBadges';
+import { EmptyState } from '../../components/ui/StateViews';
 import { MILESTONE_STATUSES, ONBOARDING_STAGES } from '../../constants/slaRules';
 import {
   canCompleteMilestone,
@@ -12,16 +13,34 @@ import {
   getClientMilestones,
 } from '../../services/onboardingService';
 
-export function OnboardingPage({ clients, milestones, onUpdateMilestoneStatus }) {
+export function OnboardingPage({
+  clients,
+  milestones,
+  initialClientId,
+  onUpdateMilestoneStatus,
+}) {
   const { permissions } = useAuth();
-  const [selectedClientId, setSelectedClientId] = useState(clients[0]?.id || '');
+  const [selectedClientId, setSelectedClientId] = useState(
+    initialClientId || clients[0]?.id || ''
+  );
   const [gateNotice, setGateNotice] = useState('');
+
+  useEffect(() => {
+    if (initialClientId) {
+      setSelectedClientId(initialClientId);
+    }
+  }, [initialClientId]);
 
   const activeClient =
     clients.find((c) => c.id === selectedClientId) || clients[0];
 
   if (!activeClient) {
-    return null;
+    return (
+      <EmptyState
+        title="No onboarding pipelines available"
+        description="Initialize a new client onboarding from the Workspace Admin Dashboard."
+      />
+    );
   }
 
   const clientMilestones = getClientMilestones(milestones, activeClient.id);
@@ -105,6 +124,14 @@ export function OnboardingPage({ clients, milestones, onUpdateMilestoneStatus })
         }
         noPadding
       >
+        {clientMilestones.length === 0 ? (
+          <div className="p-6">
+            <EmptyState
+              title="No milestones configured"
+              description="Add Stage 1–5 milestones to begin tracking this client's onboarding."
+            />
+          </div>
+        ) : (
         <div className="divide-y divide-slate-100">
           {clientMilestones.map((milestone) => {
             const stageInfo = ONBOARDING_STAGES.find((s) => s.stage === milestone.stage);
@@ -178,6 +205,7 @@ export function OnboardingPage({ clients, milestones, onUpdateMilestoneStatus })
             );
           })}
         </div>
+        )}
       </Card>
     </div>
   );

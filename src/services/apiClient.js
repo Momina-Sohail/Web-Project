@@ -6,12 +6,13 @@ import { ApiError } from './errorHandler';
  *
  * Phase 3 executes against local demo handlers with realistic latency so UI
  * loading, empty, and error states work deterministically. On Day 2, swap
- * `executeLocalHandler` for `fetch()` / Supabase SDK without changing callers.
+ * `localHandler` for `fetch()` / Supabase SDK without changing callers.
  */
 class ApiClient {
   constructor() {
     this.requestInterceptors = [];
     this.responseInterceptors = [];
+    this.errorInterceptors = [];
     this.sessionContext = {
       token: null,
       role: null,
@@ -30,10 +31,20 @@ class ApiClient {
     };
   }
 
-  useResponse(interceptor) {
-    this.responseInterceptors.push(interceptor);
+  useResponse(onFulfilled, onRejected) {
+    if (typeof onFulfilled === 'function') {
+      this.responseInterceptors.push(onFulfilled);
+    }
+    if (typeof onRejected === 'function') {
+      this.errorInterceptors.push(onRejected);
+    }
     return () => {
-      this.responseInterceptors = this.responseInterceptors.filter((fn) => fn !== interceptor);
+      if (onFulfilled) {
+        this.responseInterceptors = this.responseInterceptors.filter((fn) => fn !== onFulfilled);
+      }
+      if (onRejected) {
+        this.errorInterceptors = this.errorInterceptors.filter((fn) => fn !== onRejected);
+      }
     };
   }
 
@@ -86,10 +97,15 @@ class ApiClient {
 
       return response;
     } catch (err) {
-      const apiErr =
+      let apiErr =
         err instanceof ApiError
           ? err
           : new ApiError(err?.message || 'Service request failed', { status: 500 });
+
+      for (const errInterceptor of this.errorInterceptors) {
+        apiErr = await errInterceptor(apiErr, config);
+      }
+
       throw apiErr;
     }
   }
@@ -112,12 +128,23 @@ apiClient.useRequest((config, session) => {
   return { ...config, headers: nextHeaders };
 });
 
-// Default Response Interceptor: validates envelope & strips empty nulls uniformly
-apiClient.useResponse((response) => {
-  if (!response || response.status >= 400) {
-    throw new ApiError('Server rejected request.', {
-      status: response?.status || 500,
-    });
+// Default Response + Error Interceptor: validates envelope & normalizes error metadata
+apiClient.useResponse(
+  (response) => {
+    if (!response || response.status >= 400) {
+      throw new ApiError('Server rejected request.', {
+        status: response?.status || 500,
+      });
+    }
+    return response;
+  },
+  (apiError, config) => {
+    apiError.details = {
+      ...apiError.details,
+      path: config?.path,
+      method: config?.method,
+      requestId: config?.meta?.requestId,
+    };
+    return apiError;
   }
-  return response;
-});
+);

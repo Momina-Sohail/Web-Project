@@ -27,6 +27,7 @@ export function TicketsPage({
   onUpdateTicket,
   onCreateTicket,
   searchQuery,
+  onSearchChange,
 }) {
   const { user, permissions } = useAuth();
   const [priorityFilter, setPriorityFilter] = useState('ALL');
@@ -98,6 +99,16 @@ export function TicketsPage({
       {/* Filter & Action Toolbar */}
       <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-2">
+          {onSearchChange && (
+            <input
+              type="search"
+              aria-label="Search tickets"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search tickets..."
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none md:hidden"
+            />
+          )}
           <select
             aria-label="Filter by priority"
             value={priorityFilter}

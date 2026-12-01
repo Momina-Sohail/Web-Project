@@ -157,7 +157,7 @@ export function AdminDashboard({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card
           className="lg:col-span-7"
-          title="SLA Breach &amp; At-Risk Alerts"
+          title="SLA Breach & At-Risk Alerts"
           subtitle="Tickets requiring Workspace Admin escalation oversight"
           action={
             <button
@@ -221,7 +221,7 @@ export function AdminDashboard({
         <Card
           className="lg:col-span-5"
           title="Support Agent Workload"
-          subtitle="Live ticket assignment &amp; breach exposure per engineer"
+          subtitle="Live ticket assignment & breach exposure per engineer"
           action={<Users className="h-4 w-4 text-blue-600" aria-hidden="true" />}
         >
           <div className="space-y-3">
@@ -266,7 +266,7 @@ export function AdminDashboard({
 
       {/* Client & Agent Management Table */}
       <Card
-        title="Client &amp; Agent Management"
+        title="Client & Agent Management"
         subtitle="Assign primary engineers and monitor client onboarding completion"
         noPadding
       >
