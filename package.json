@@ -1,0 +1,34 @@
+{
+  "name": "clientflow",
+  "private": true,
+  "version": "0.1.0",
+  "description": "B2B Client Onboarding & SLA Ticket Triage Platform",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Momina-Sohail/Web-Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Momina-Sohail/Web-Project/issues"
+  },
+  "homepage": "https://github.com/Momina-Sohail/Web-Project#readme",
+  "dependencies": {
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}
