@@ -21,7 +21,7 @@ export const TICKET_PRIORITIES = {
   },
   P3: {
     code: 'P3',
-    label: 'Normal',
+    label: 'Medium',
     firstResponseMinutes: 240, // 4 hours
     resolutionMinutes: 1440, // 24 hours
     coverage: 'Business Hours',

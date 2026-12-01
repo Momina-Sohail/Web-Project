@@ -6,11 +6,13 @@ const hoursAgo = (h) => new Date(now - h * 60 * 60 * 1000).toISOString();
 const daysAgo = (d) => new Date(now - d * 24 * 60 * 60 * 1000).toISOString();
 const daysFromNow = (d) => new Date(now + d * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
+export const DEMO_PASSWORD = 'Demo123!';
+
 export const DEMO_USERS = [
   {
     id: 'usr-admin-1',
     name: 'Elena Vance',
-    email: 'elena@clientflow.io',
+    email: 'admin@clientflow.demo',
     role: ROLES.WORKSPACE_ADMIN,
     title: 'Head of Delivery & Operations',
     organizationId: 'agency-root',
@@ -19,7 +21,7 @@ export const DEMO_USERS = [
   {
     id: 'usr-agent-1',
     name: 'Marcus Chen',
-    email: 'marcus@clientflow.io',
+    email: 'agent@clientflow.demo',
     role: ROLES.SUPPORT_AGENT,
     title: 'Senior Technical Support Engineer',
     organizationId: 'agency-root',
@@ -28,7 +30,7 @@ export const DEMO_USERS = [
   {
     id: 'usr-client-1',
     name: 'Sophia Patel',
-    email: 'sophia@northstarfin.com',
+    email: 'client@clientflow.demo',
     role: ROLES.CLIENT,
     title: 'VP of Operations',
     organizationId: 'cli-northstar',

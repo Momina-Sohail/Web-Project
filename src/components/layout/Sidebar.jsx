@@ -12,7 +12,9 @@ import {
 import { ROLES } from '../../constants/roles';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
+  { id: 'admin', label: 'Admin Dashboard', icon: LayoutDashboard, roles: [ROLES.WORKSPACE_ADMIN] },
+  { id: 'agent', label: 'Agent Dashboard', icon: LayoutDashboard, roles: [ROLES.SUPPORT_AGENT] },
+  { id: 'client', label: 'Client Dashboard', icon: LayoutDashboard, roles: [ROLES.CLIENT] },
   { id: 'onboarding', label: 'Onboarding', icon: CheckSquare, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
   { id: 'tickets', label: 'SLA Ticket Triage', icon: LifeBuoy, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT, ROLES.CLIENT] },
   { id: 'clients', label: 'Client Accounts', icon: Building2, roles: [ROLES.WORKSPACE_ADMIN, ROLES.SUPPORT_AGENT] },
@@ -41,11 +43,11 @@ export function Sidebar({ activeTab, onSelectTab, userRole, breachedCount, mobil
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs">
-              <Layers className="h-5 w-5" />
+              <Layers className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <span className="text-base font-bold tracking-tight text-white">ClientFlow</span>
-              <p className="text-[11px] font-medium text-blue-200/80">Onboarding & SLA</p>
+              <p className="text-[11px] font-medium text-blue-200/80">Onboarding &amp; SLA</p>
             </div>
           </div>
           <button
@@ -81,7 +83,7 @@ export function Sidebar({ activeTab, onSelectTab, userRole, breachedCount, mobil
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {item.label}
                 </span>
                 {item.id === 'tickets' && breachedCount > 0 && (
@@ -97,13 +99,13 @@ export function Sidebar({ activeTab, onSelectTab, userRole, breachedCount, mobil
         <div className="border-t border-white/10 p-4">
           <div className="rounded-lg bg-[#132D52] p-3 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-white">Phase 1 Preview</span>
-              <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-200">
-                Mock Data
+              <span className="font-semibold text-white">Demo Environment</span>
+              <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                In-Memory
               </span>
             </div>
             <p className="mt-1.5 leading-relaxed text-blue-100/75">
-              Service layer isolated in <code className="text-blue-200">src/services/</code> for Day 2 Supabase integration.
+              Requests pass through <code className="text-blue-200">apiClient</code> middleware; Day 2 connects Supabase.
             </p>
           </div>
         </div>

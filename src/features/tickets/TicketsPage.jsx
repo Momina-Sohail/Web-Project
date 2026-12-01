@@ -6,14 +6,18 @@ import {
   MessageSquareCheck,
   UserCog,
   X,
+  Loader2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { PriorityBadge, SlaHealthBadge } from '../../components/ui/SlaBadges';
+import { SlaCountdown } from '../../components/ui/SlaCountdown';
+import { EmptyState } from '../../components/ui/StateViews';
 import { TICKET_PRIORITIES, TICKET_STATUSES } from '../../constants/slaRules';
 import { TEAM_AGENTS } from '../../data/mockData';
+import { validateTicketForm } from '../../utils/validators';
 
 export function TicketsPage({
   tickets,
@@ -31,11 +35,13 @@ export function TicketsPage({
 
   const [newSubject, setNewSubject] = useState('');
   const [newClientId, setNewClientId] = useState(
-    clients[0]?.id || user.organizationId || 'cli-northstar'
+    clients[0]?.id || user?.organizationId || 'cli-northstar'
   );
   const [newPriority, setNewPriority] = useState('P2');
   const [newCategory, setNewCategory] = useState('API & Webhooks');
   const [newDescription, setNewDescription] = useState('');
+  const [formErrors, setFormErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const filteredTickets = tickets.filter((ticket) => {
     const matchesPriority = priorityFilter === 'ALL' || ticket.priority === priorityFilter;
@@ -52,25 +58,39 @@ export function TicketsPage({
   const activeTicket =
     filteredTickets.find((t) => t.id === selectedTicketId) || filteredTickets[0] || null;
 
-  function handleCreateSubmit(e) {
+  async function handleCreateSubmit(e) {
     e.preventDefault();
-    if (!newSubject.trim()) return;
+    const check = validateTicketForm({
+      clientId: newClientId,
+      subject: newSubject,
+      priority: newPriority,
+      description: newDescription,
+    });
+    setFormErrors(check.errors);
+    if (!check.valid) return;
+
     const targetClient =
       clients.find((c) => c.id === newClientId) || clients[0];
 
-    onCreateTicket({
-      clientId: targetClient?.id || user.organizationId,
-      clientName: targetClient?.name || user.organizationName || 'Client Account',
-      subject: newSubject.trim(),
-      category: newCategory,
-      priority: newPriority,
-      description: newDescription.trim() || 'Submitted via ClientFlow portal.',
-      createdBy: user.name,
-    });
+    setSubmitting(true);
+    try {
+      await onCreateTicket({
+        clientId: targetClient?.id || user?.organizationId,
+        clientName: targetClient?.name || user?.organizationName || 'Client Account',
+        subject: newSubject.trim(),
+        category: newCategory,
+        priority: newPriority,
+        description: newDescription.trim(),
+        createdBy: user?.name || 'Workspace User',
+      });
 
-    setNewSubject('');
-    setNewDescription('');
-    setShowNewModal(false);
+      setNewSubject('');
+      setNewDescription('');
+      setFormErrors({});
+      setShowNewModal(false);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -128,8 +148,23 @@ export function TicketsPage({
           noPadding
         >
           {filteredTickets.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
-              No tickets match the selected filters.
+            <div className="p-6">
+              <EmptyState
+                title="No tickets match your filters"
+                description="Reset priority or SLA health filters to see the full ticket queue."
+                action={
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPriorityFilter('ALL');
+                      setHealthFilter('ALL');
+                    }}
+                    className="rounded-lg bg-[#0B1F3A] px-3 py-1.5 text-xs font-semibold text-white"
+                  >
+                    Reset Filters
+                  </button>
+                }
+              />
             </div>
           ) : (
             <div className="divide-y divide-slate-100">
@@ -170,17 +205,7 @@ export function TicketsPage({
                       <span>
                         {ticket.clientName} · {ticket.category} · Owner: {ticket.assigneeName}
                       </span>
-                      <span
-                        className={`font-semibold ${
-                          ticket.sla.health === 'Breached'
-                            ? 'text-rose-600'
-                            : ticket.sla.health === 'At Risk'
-                            ? 'text-amber-600'
-                            : 'text-blue-700'
-                        }`}
-                      >
-                        {ticket.sla.phase}: {ticket.sla.remainingLabel}
-                      </span>
+                      <SlaCountdown ticket={ticket} compact />
                     </div>
                   </button>
                 );
@@ -373,7 +398,7 @@ export function TicketsPage({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleCreateSubmit} className="space-y-4 p-5 text-xs">
+            <form onSubmit={handleCreateSubmit} noValidate className="space-y-4 p-5 text-xs">
               <div>
                 <label className="mb-1 block font-semibold text-slate-700">Client Organization</label>
                 <select
@@ -387,6 +412,9 @@ export function TicketsPage({
                     </option>
                   ))}
                 </select>
+                {formErrors.clientId && (
+                  <p className="mt-1 font-medium text-rose-600">{formErrors.clientId}</p>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -399,7 +427,7 @@ export function TicketsPage({
                   >
                     {Object.values(TICKET_PRIORITIES).map((p) => (
                       <option key={p.code} value={p.code}>
-                        {p.code} · {p.label} ({p.firstResponseMinutes}m resp)
+                        {p.label} ({p.code} · {p.firstResponseMinutes}m resp)
                       </option>
                     ))}
                   </select>
@@ -424,12 +452,14 @@ export function TicketsPage({
                 <label className="mb-1 block font-semibold text-slate-700">Subject</label>
                 <input
                   type="text"
-                  required
                   value={newSubject}
                   onChange={(e) => setNewSubject(e.target.value)}
-                  placeholder="Brief summary of the issue or blocker..."
+                  placeholder="Brief summary of the issue or blocker (min 5 chars)..."
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
                 />
+                {formErrors.subject && (
+                  <p className="mt-1 font-medium text-rose-600">{formErrors.subject}</p>
+                )}
               </div>
 
               <div>
@@ -438,9 +468,12 @@ export function TicketsPage({
                   rows={3}
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  placeholder="Describe business impact, affected users, and reproduction steps..."
+                  placeholder="Describe business impact, affected users, and reproduction steps (min 15 chars)..."
                   className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
                 />
+                {formErrors.description && (
+                  <p className="mt-1 font-medium text-rose-600">{formErrors.description}</p>
+                )}
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
@@ -453,9 +486,11 @@ export function TicketsPage({
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
                 >
-                  Create Ticket
+                  {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  {submitting ? 'Creating...' : 'Create Ticket'}
                 </button>
               </div>
             </form>

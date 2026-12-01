@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react';
+import { Clock, PauseCircle, ShieldAlert } from 'lucide-react';
+import { evaluateTicketSla } from '../../services/slaEngine';
+
+function formatLiveCounter(ms) {
+  const absSeconds = Math.max(0, Math.floor(Math.abs(ms) / 1000));
+  const hours = Math.floor(absSeconds / 3600);
+  const mins = Math.floor((absSeconds % 3600) / 60);
+  const secs = absSeconds % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  const core = hours > 0 ? `${hours}h ${pad(mins)}m ${pad(secs)}s` : `${pad(mins)}m ${pad(secs)}s`;
+  return ms < 0 ? `-${core}` : core;
+}
+
+export function SlaCountdown({ ticket, compact = false }) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (
+      ticket.status === 'Resolved' ||
+      ticket.status === 'Closed' ||
+      ticket.status === 'Waiting on Client'
+    ) {
+      return undefined;
+    }
+    const timer = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [ticket.status]);
+
+  const sla = evaluateTicketSla(ticket, nowMs);
+
+  if (sla.health === 'Paused') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+        <PauseCircle className="h-3 w-3 text-slate-500" aria-hidden="true" />
+        Paused (Client)
+      </span>
+    );
+  }
+
+  if (sla.health === 'Met') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+        Closed in SLA
+      </span>
+    );
+  }
+
+  const targetMs = !ticket.firstRespondedAt
+    ? sla.firstResponseDeadlineMs
+    : sla.resolutionDeadlineMs;
+  const deltaMs = targetMs - nowMs;
+
+  const toneClass =
+    sla.health === 'Breached'
+      ? 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
+      : sla.health === 'At Risk'
+      ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-200'
+      : 'bg-blue-50 text-blue-700 ring-1 ring-blue-200';
+
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${toneClass}`}>
+      {sla.health === 'Breached' ? (
+        <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
+      ) : (
+        <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+      )}
+      <span>
+        {compact ? formatLiveCounter(deltaMs) : `${sla.phase}: ${formatLiveCounter(deltaMs)}`}
+      </span>
+    </span>
+  );
+}
